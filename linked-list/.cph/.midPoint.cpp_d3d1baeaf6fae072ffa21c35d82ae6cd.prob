@@ -1,0 +1,1 @@
+{"name":"Local: midPoint","url":"/home/sac/DSA/linked-list/midPoint.cpp","tests":[{"id":1624615726188,"input":"7 6 5 4 3 2 1 -1","output":""},{"id":1624616245427,"input":"6 5 4 3 2 1 -1","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/linked-list/midPoint.cpp","group":"local","local":true}

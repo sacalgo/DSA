@@ -1,0 +1,1 @@
+{"name":"Local: prac","url":"/home/sac/DSA/practice/prac.cpp","tests":[{"id":1623677222351,"input":"1\nAABABA\nBABABABA","output":"Yes"},{"id":1623677246181,"input":"1\nXA \nXB","output":"Yes"},{"id":1623696219325,"input":"1\nABC\nAB","output":"No"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/practice/prac.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: selection","url":"/home/sac/DSA/sorting/selection.cpp","tests":[{"id":1622892619113,"input":"5\n2 4 1 0 5","output":"0 1 2 4 5"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/sorting/selection.cpp","group":"local","local":true}

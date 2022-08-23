@@ -1,0 +1,1 @@
+{"name":"Local: heaps","url":"/home/sac/DSA/heaps/heaps.cpp","tests":[{"id":1622244992906,"input":"6 \n10 20 15 14 11 90","output":"min heap\n10\n11\n14\n15\n20\n90"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/heaps/heaps.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: c","url":"/home/sac/DSA/practice/c.cpp","tests":[{"id":1625738071468,"input":"3gy41d216","output":"true"},{"id":1625738091489,"input":"f09r27i8e67","output":"false"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/practice/c.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: pow","url":"/home/sac/DSA/recursion/pow.cpp","tests":[{"id":1622550761913,"input":"2 4","output":"16\n16"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/recursion/pow.cpp","group":"local","local":true}

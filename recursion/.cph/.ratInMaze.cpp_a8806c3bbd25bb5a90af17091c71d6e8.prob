@@ -1,0 +1,1 @@
+{"name":"Local: ratInMaze","url":"/home/sac/DSA/recursion/ratInMaze.cpp","tests":[{"id":1623331773575,"input":"4 5\n00xx0\n0xxx0\n000x0\nxxx00","output":""},{"id":1623333819922,"input":"4 4\n0000\n00x0\n000x\n0x00","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/recursion/ratInMaze.cpp","group":"local","local":true}

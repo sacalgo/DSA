@@ -1,0 +1,1 @@
+{"name":"Local: reverseStack","url":"/home/sac/DSA/stack/reverseStack.cpp","tests":[{"id":1625307918614,"input":"5\n1 2 3 4 5","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/stack/reverseStack.cpp","group":"local","local":true}

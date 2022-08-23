@@ -1,0 +1,1 @@
+{"name":"Local: binary","url":"/home/sac/DSA/recursion/binary.cpp","tests":[{"id":1622550223720,"input":"5\n1  2 3 4 5 \n3","output":"2"},{"id":1622550246905,"input":"5\n1 2 3 5 6 \n7","output":"-1"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/recursion/binary.cpp","group":"local","local":true}
