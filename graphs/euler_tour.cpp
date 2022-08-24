@@ -16,7 +16,7 @@ vector<int>in(100005, 0), out(100005, 0);
 
 void euler_tour_1(int cur, int par) {
 	cout << cur << " ";
-	// in[cur]= ++timer;
+	in[cur] = ++timer;
 	for (auto child : g[cur]) {
 		if (child != par) {
 			euler_tour_1(child, cur);
@@ -73,7 +73,7 @@ void solve() {
 	for (int i = 1; i <= n; i++) {
 		cout << in[i] << " " << out[i] << endl;
 	}
-	if (is_ancestor(3, 8)) {
+	if (is_ancestor(5, 7)) {
 		cout << "YES" << endl;
 	} else {
 		cout << "NO\n";

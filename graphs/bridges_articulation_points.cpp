@@ -26,6 +26,7 @@ void dfs(int cur, int par) {
 			low[cur] = min(low[cur], low[child]);
 			//art point
 			if (par != 0 and low[child] >= disc[cur]) {
+				cout << cur << endl;
 				art_points.insert(cur);
 			}
 			//bridge

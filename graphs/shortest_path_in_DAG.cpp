@@ -60,7 +60,6 @@ void solve() {
 		g[x].push_back({y, wt});
 	}
 	shortest_path_DAG(1);
-
 }
 int main() {
 //fast i/o
