@@ -68,16 +68,38 @@ void printLeftView(node *root, int level, int &maxlevel) {
 	printLeftView(root->right, level + 1, maxlevel);
 }
 
+void left_iterative(node *root) {
+	if (root == nullptr)return ;
+	vector<int>ans;
+	queue<node *>q;
+	q.push(root);
+	while (!q.empty()) {
+		node *temp = q.front();
+		int sz = q.size();
+		while (sz--) {
+			node *t = q.front();
+			q.pop();
+			if (t->left)q.push(t->left);
+			if (t->right)q.push(t->right);
+		}
+		ans.push_back(temp->data);
+
+	}
+	for (auto it : ans) {
+		cout << it << " ";
+	}
+	cout << endl;
+}
+
 void solve() {
 	//code here
 	node *root = buildTree();
 	int mx = -1;
 	bfs(root);
 	cout << endl;
-
 	printLeftView(root, 0, mx);
-
-
+	cout << endl;
+	left_iterative(root);
 }
 
 int main() {
@@ -93,8 +115,8 @@ int main() {
 #ifndef ONLINE_JUDGE
 	freopen("error.txt", "w", stderr);
 #endif
-//	ll t; cin >> t; while (t--)
-	solve();
+	ll t; cin >> t; while (t--)
+		solve();
 
 	return 0;
 }
