@@ -1,1 +1,0 @@
-{"name":"Local: tries","url":"/home/sac/DSA/tries/tries.cpp","tests":[{"id":1622499068649,"input":"5\na\nhello\nnot \nnews \napple\n\nnews","output":"Present \nAbsent"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/tries/tries.cpp","group":"local","local":true}

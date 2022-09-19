@@ -1,1 +1,0 @@
-{"name":"Local: unique_prefix_array","url":"/home/sac/DSA/tries/unique_prefix_array.cpp","tests":[{"id":1622499785039,"input":"4\ncobra \ndog \ndove\nduck","output":"c \ndog \ndov\ndu"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/tries/unique_prefix_array.cpp","group":"local","local":true}

@@ -1,67 +1,58 @@
 #include <bits/stdc++.h>
 using namespace std;
+using ll = long long;
+using ld =  long double;
+#define S second
+#define F first
+#define all(c) begin(c), end(c)
 
+const ll INF = 1e18 + 10;
+const int inf = 1e9 + 10;
+const int mod = 1e9 + 7;//998244353
+
+/*
+->array
+->vector(dynamic array)
+->linked list
+->stack
+->Queue
+->tree
+->graphs
+->hashtables
+->tries
+
+why do we need this much data structures?
+->own speacility
+->depending upon the problem
+->space and time complexity
+*/
 class node {
-
 public:
   int data;
   node *next;
-  // constructor
-  node(int d) {
+  node (int d) {
     data = d;
-    next = nullptr;
+    next = NULL;
   }
 };
-
-// //Linked class (object oriented programming)
-// class LinkedList{
-//     node *head;
-//     node *tail;
-//     public:
-//           LinkedList(){
-
-//           }
-//           void insert(int d){
-
-//           }
-
-// };
-
-// functions (procedural programming)
-void build() {}
 void print(node *head) {
-  while (head != 0) {
+  while (head != nullptr) {
     cout << head->data << "->";
     head = head->next;
   }
-  cout<<endl;
+  cout << endl;
 }
 void insertAtHead(node *&head, int d) {
   if (head == nullptr) {
     head = new node(d);
-    return;
-  }
-  node *temp = new node(d);
-  temp->next = head;
-  head = temp;
-  return;
-}
-void insertAtEnd(node *head, int d) {
-  if (head == NULL) {
-    head = new node(d);
-    return;
+    return ;
   }
   node *temp = head;
-  while (temp->next != 0) {
-    temp = temp->next;
-  }
-  temp->next = new node(d);
+  head = new node(d);
+  head->next = temp;
   return;
 }
-int lenghtOfLinkedList(node *head) {
-  if (head == nullptr) {
-    return 0;
-  }
+int length(node *head) {
   int cnt = 0;
   while (head != nullptr) {
     cnt++;
@@ -69,41 +60,67 @@ int lenghtOfLinkedList(node *head) {
   }
   return cnt;
 }
+void insertAtTail(node *&head, int d) {
+  if (head == nullptr) {
+    head = new node(d);
+    return ;
+  }
+  node *tail = head;
+  while (tail->next != nullptr) {
+    tail = tail->next;
+  }
+  tail->next = new node(d);
+  return;
+}
 void insertAtMiddle(node *&head, int d, int pos) {
-  if (head == NULL or pos == 0) {
+  if (head == nullptr or pos == 0) {
     insertAtHead(head, d);
     return;
-  } else if (pos > lenghtOfLinkedList(head)) {
-    cout << "You turn" << endl;
-    insertAtEnd(head, d);
-  } else {
-    int cnt = 2;
-    node *temp = head;
-    while (cnt < pos) {
-      temp = temp->next;
-      cnt++;
-    }
-    node *t = temp->next;
-    temp->next = new node(d);
-    temp->next->next = t;
+  } else if (pos > length(head)) {
+    insertAtTail(head, d);
     return;
   }
+  int idx = 1;
+  node *temp = head;
+  while (idx < pos) {
+    temp = temp->next;
+    idx++;
+  }
+  //create a new node
+  node *n = new node(d);
+  n->next = temp->next;
+  temp->next = n;
 }
 
-// deletion
 void deleteAtHead(node *&head) {
   if (head == nullptr) {
     return;
   }
-  node *temp = head;
-  head = head->next;
-  delete temp;
+  node *temp = head->next;
+  delete head;
+  head = temp; return;
 }
-void deleteAtTail(node *&head) {
-  if (head == nullptr) {
+void deleteAtMiddle(node *&head, int pos) {
+  if (head == nullptr) return;
+  if (pos == 1) {
+    deleteAtHead(head);
     return;
   }
-  if (head->next == nullptr) {
+  int idx = 1;
+  node *temp = head;
+  while (idx < (pos - 1)) {
+    temp = temp->next;
+    idx++;
+  }
+  node *t2 = temp->next;
+  temp->next = t2->next;
+  delete t2;
+  return;
+
+}
+void deleteAtTail(node *&head) {
+  if (head == nullptr) return;
+  if (length(head) == 1) {
     deleteAtHead(head);
     return;
   }
@@ -111,108 +128,98 @@ void deleteAtTail(node *&head) {
   while (temp->next->next != nullptr) {
     temp = temp->next;
   }
-  delete temp->next;
-  temp->next = NULL;
-}
-void deleteAtMiddle(node *&head, int pos) {
-  if (head == nullptr or pos == 0) {
-    return;
-  }
-  if (pos == 1) {
-    deleteAtHead(head);
-    return;
-  }
-  node *temp = head;
-  int cnt = 2;
-  while (cnt < pos) {
-    temp = temp->next;
-    cnt++;
-  }
   node *t = temp->next;
-  temp->next = temp->next->next;
+  temp->next = NULL;
   delete t;
 }
 
-bool search(node *head, int d) {
+//iterative search
+bool search(node *head, int key) {
   while (head != nullptr) {
-    if (head->data == d) {
+    if (head->data == key) {
       return true;
     }
     head = head->next;
   }
   return false;
 }
-
-bool searchRecursively(node *head, int d) {
+//recursive search
+bool rec_search(node *head, int key) {
   if (head == nullptr) {
     return false;
   }
-  if (head->data == d) {
-    return true;
-  }
-  return searchRecursively(head->next, d);
+  if (head->data == key) return true;
+  return rec_search(head->next, key);
 }
 
-int main() {
-
-  node *head;
-  node *tail;
-  head = nullptr;
-  tail = head;
-  int n;
-  cin >> n;
-  int cnt = 0;
-  for (int i = 0; i < n; i++) {
-    int x;
-    cin >> x;
-    insertAtHead(head, x);
-    if (tail == NULL) {
-      tail = head;
-    }
+node *take_input2() {
+  int d;
+  // cin>>d;
+  node *head = nullptr;
+  // while (d != -1) {
+  //  insertAtHead(head, d);
+  //  cin >> d;
+  // }
+  while (cin >> d) {
+    insertAtHead(head, d);
   }
-  print(head);
+  return head;
+}
 
-  if (head == nullptr) {
-    cout << "empty linked list" << endl;
+
+//check test cases
+void solve() {
+  //code here
+  node *head = take_input2();
+  print(head);
+  /*
+  insertAtHead(head, 5);
+  insertAtHead(head , 2);
+  insertAtHead(head, 1);
+  insertAtHead(head, 0);
+  print(head);
+  insertAtMiddle(head, 4, 3);
+  insertAtTail(head, 7);
+  if (rec_search(head, 4)) {
+    cout << " 4 is present" << endl;
   } else {
-    cout << "Head ";
-    cout << head->data << endl;
-    cout << "Tail ";
-    cout << tail->data << endl;
+    cout << " 4 is absent" << endl;
   }
-  cout << lenghtOfLinkedList(head) << endl;
-
-  insertAtEnd(head, 18);
-  insertAtEnd(head, 20);
   print(head);
- 
-  insertAtMiddle(head, 5, 3);
-  insertAtMiddle(head, 12, 0);
-  int len = lenghtOfLinkedList(head);
-  cout << len << endl;
-  insertAtMiddle(head, 25, len);
-  insertAtMiddle(head, 40, len + 2);
-  print(head);
- 
   deleteAtHead(head);
-  deleteAtTail(head);
-  deleteAtMiddle(head, 3);
   print(head);
-
-  int k;
-  cin >> k;
-  if (search(head, k)) {
-    cout << "present" << endl;
+  deleteAtMiddle(head, 3);
+  if (rec_search(head, 4)) {
+    cout << " 4 is present" << endl;
   } else {
-    cout << "absent" << endl;
+    cout << " 4 is absent" << endl;
   }
-  if (searchRecursively(head, k)) {
-    cout << "present" << endl;
+  print(head);
+  deleteAtTail(head);
+  print(head);
+  if (rec_search(head, 2)) {
+    cout << " 2 is present" << endl;
   } else {
-    cout << "absent" << endl;
+    cout << " 2 is absent" << endl;
   }
+  */
+}
+int main() {
+//fast i/o
+  ios_base::sync_with_stdio(0);
+  cin.tie(0); cout.tie(0);
 
-  
+#ifndef ONLINE_JUDGE
+  freopen("input.txt", "r", stdin);
+  freopen("output.txt", "w", stdout);
+#endif
+#ifndef ONLINE_JUDGE
+  freopen("error.txt", "w", stderr);
+#endif
+  int t = 1;
+  cin >> t;
+  while (t--)
+    solve();
 
   return 0;
 }

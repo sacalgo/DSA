@@ -1,1 +1,0 @@
-{"name":"Local: operator_overloading","url":"/home/sac/DSA/linked-list/operator_overloading.cpp","tests":[{"id":1624594000383,"input":"6 5 4 3 2 1 -1","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/linked-list/operator_overloading.cpp","group":"local","local":true}

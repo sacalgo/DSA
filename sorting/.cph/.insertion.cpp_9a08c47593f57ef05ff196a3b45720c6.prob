@@ -1,1 +1,0 @@
-{"name":"Local: insertion","url":"/home/sac/DSA/sorting/insertion.cpp","tests":[{"id":1622893267946,"input":"5\n4 3 4 2 0","output":"0 2 3 4 4"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/sorting/insertion.cpp","group":"local","local":true}

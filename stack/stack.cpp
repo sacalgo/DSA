@@ -2,7 +2,8 @@
 using namespace std;
 #define ll long long int
 
-template <typename T> class Stack {
+template <typename T>
+class Stack {
   int N = 5;
   int s = -1;
   int *a;
@@ -28,9 +29,9 @@ public:
     s--;
   }
 };
-template <typename T> class stk {
+template <typename T>
+class stk {
   vector<T> v;
-
 public:
   bool empty() { return v.size() == 0; }
   void push(T d) { v.push_back(d); }

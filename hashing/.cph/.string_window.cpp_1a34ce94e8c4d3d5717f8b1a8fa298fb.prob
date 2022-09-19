@@ -1,1 +1,0 @@
-{"name":"Local: string_window","url":"/home/sac/DSA/hashing/string_window.cpp","tests":[{"id":1622237029596,"input":"qwerty asdfgh qazxsw\nqas","output":"qazxs"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/hashing/string_window.cpp","group":"local","local":true}

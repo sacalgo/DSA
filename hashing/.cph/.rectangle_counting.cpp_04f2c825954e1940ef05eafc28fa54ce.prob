@@ -1,1 +1,0 @@
-{"name":"Local: rectangle_counting","url":"/home/sac/DSA/hashing/rectangle_counting.cpp","tests":[{"id":1622229077730,"input":"8 \n0 0 \n0 1\n1 1 \n1 0 \n2 1\n2 0\n3 1 \n3 0","output":"6"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/sac/DSA/hashing/rectangle_counting.cpp","group":"local","local":true}
