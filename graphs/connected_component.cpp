@@ -20,6 +20,20 @@ void dfs(int node, vector<bool>&visited) {
 		}
 	}
 }
+void bfs(int src,  vector<bool>&vis){
+	queue<int>q;
+	q.push(src);
+	vis[src]=1;
+	while(!q.empty()){
+		int node=q.front();q.pop();
+		for(auto child:g[node]){
+			if(!vis[child]){
+				q.push(child);
+				vis[child]=true;
+			}
+		}
+	}
+}
 
 //check test cases
 void solve() {
@@ -36,6 +50,13 @@ void solve() {
 	for (int i = 0; i < 8; i++) {
 		if (!visited[i]) {
 			dfs(i, visited);
+			cnt++;
+		}
+	}
+	fill(visited.begin(), visited.end(), 0);
+    for (int i = 0; i < 8; i++) {
+		if (!visited[i]) {
+		     bfs(i, visited);
 			cnt++;
 		}
 	}

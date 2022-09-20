@@ -42,7 +42,7 @@ void bell_ford(int src) {
 }
 
 */
-
+//time complexity: O(V*E)
 void bellman_ford(int src) {
 	vector<int>dist(n + 1, inf);
 	dist[src] = 0;

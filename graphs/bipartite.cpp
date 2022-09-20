@@ -27,6 +27,25 @@ void dfs(int node, int par, int col) {
 
 
 //Implement with this bfs
+bool bfs(int src) {
+	queue<int>q;
+	q.push(src);
+	vector<int>color(n, -1);
+	color[src] = 1;
+	while (!q.empty()) {
+		int node = q.front();
+		q.pop();
+		for (auto child : g[node]) {
+			if (color[child] == -1) {
+				q.push(child);
+				color[child] = 3 - color[i];
+			} else if (color[child] == color[node]) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
 
 
 
