@@ -29,10 +29,10 @@ int main() {
 #ifndef ONLINE_JUDGE
     freopen("error.txt", "w", stderr);
 #endif
-    int t = 1;
-    cin >> t;
-    while (t--)
-        solve();
+    // int t = 1;
+    // cin >> t;
+    // while (t--)
+    solve();
 
     return 0;
 }

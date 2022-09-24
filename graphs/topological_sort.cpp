@@ -17,17 +17,17 @@ vector<int>topo_sort;
 vector<bool>vis, track;
 void dfs(int cur) {
 	vis[cur] = 1;
-	track[cur]=true;
-  	for (auto nbr : g[cur]) {
-		if(track[nbr]==true){
-			cout<<"cycle is present, DAG is not possible\n";
+	track[cur] = true;
+	for (auto nbr : g[cur]) {
+		if (track[nbr] == true) {
+			cout << "cycle is present, DAG is not possible\n";
 		}
 		if (!vis[nbr]) {
 			dfs(nbr);
 		}
 	}
 	topo_sort.push_back(cur);
-	track[cur]=false;
+	track[cur] = false;
 }
 
 
@@ -47,7 +47,7 @@ void bfs(int src, int n) {
 		}
 	}
 	vector<int>ans;
-	int cnt=0;
+	int cnt = 0;
 	while (!q.empty()) {
 		int node = q.front();
 		q.pop();
@@ -60,9 +60,9 @@ void bfs(int src, int n) {
 			}
 		}
 	}
-	if(cnt!=n){
-	  cout<<"DAC is not possible, cycle present"<<endl;
-	  return;
+	if (cnt != n) {
+		cout << "DAC is not possible, cycle present" << endl;
+		return;
 	}
 	for (auto i : ans) {
 		cout << i << " ";
@@ -76,7 +76,7 @@ void solve() {
 	cin >> n >> m;
 	g.clear(), vis.clear(), track.clear();
 	g.resize(n + 1);
-	vis.resize(n + 1), track.resize(n+1);
+	vis.resize(n + 1), track.resize(n + 1);
 	for (int i = 0; i < m; i++) {
 		int x, y; cin >> x >> y;
 		g[x].push_back(y);
@@ -94,13 +94,13 @@ int main() {
 	ios_base::sync_with_stdio(0);
 	cin.tie(0); cout.tie(0);
 
-// #ifndef ONLINE_JUDGE
-// 	freopen("input.txt", "r", stdin);
-// 	freopen("output.txt", "w", stdout);
-// #endif
-// #ifndef ONLINE_JUDGE
-// 	freopen("error.txt", "w", stderr);
-// #endif
+#ifndef ONLINE_JUDGE
+	freopen("input.txt", "r", stdin);
+	freopen("output.txt", "w", stdout);
+#endif
+#ifndef ONLINE_JUDGE
+	freopen("error.txt", "w", stderr);
+#endif
 	int t = 1;
 	cin >> t;
 	while (t--)

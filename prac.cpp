@@ -9,71 +9,26 @@ using ld =  long double;
 const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
-const int N = 1e5;
-int n, m;
-// vector<pair<int, int>>g[N];
-vector<int>g[N], rev[N];
-vector<bool>vis(N);
-stack<int>st;
 
-
-//Kosaraujs algo 2DFS+1reverse
-//O(V+E)
-//for finding connected components in directed graephs
-void dfs(int cur) {
-	vis[cur] = true;
-	for (auto child : g[cur]) {
-		if (!vis[child]) {
-			dfs(child);
-		}
-	}
-	st.push(cur);
-}
-void dfs2(int cur) {
-	vis[cur] = true;
-	cout << cur << " ";
-	for (auto child : rev[cur]) {
-		if (!vis[child]) {
-			dfs2(child);
-		}
-	}
-}
-void reverse() {
-	for (int i = 1; i <= n; i++) {
-		for (auto j : g[i]) {
-			rev[j].push_back(i);
-		}
-	}
-}
 
 //check test cases
 void solve() {
 	//code here
-	n, m; cin >> n >> m;
-	for (int i = 0; i < m; i++) {
-		int x, y;
-		cin >> x >> y;
-		g[x].push_back(y);
-	}
-	fill(vis.begin(), vis.end(), 0);
-	for (int i = 1; i <= n; i++) {
-		if (!vis[i]) {
-			dfs(i);
+	int n; cin >> n;
+	vector<int>a(n);
+	for (int i = 0; i < n; i++) cin >> a[i];
+
+	vector<int>ans;
+	for (auto i : a) {
+		if (ans.empty() or i > ans.back()) {
+			ans.push_back(i);
+		} else {
+			auto it = lower_bound(all(ans), i);
+			*it = i;
 		}
 	}
-	reverse();
-	fill(vis.begin(), vis.end(), 0);
-	int cnt = 0;
-	while (!st.empty()) {
-		int node = st.top();
-		st.pop();
-		if (!vis[node]) {
-			dfs2(node);
-			cnt++;
-			cout << endl;
-		}
-	}
-	cout << "no of components:" << cnt << endl;
+	cout << ans.size() << endl;
+
 }
 int main() {
 //fast i/o
@@ -88,9 +43,9 @@ int main() {
 	freopen("error.txt", "w", stderr);
 #endif
 	int t = 1;
-	cin >> t;
-	while (t--)
-		solve();
+	// cin >> t;
+	// while (t--)
+	solve();
 
 	return 0;
 }
