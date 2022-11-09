@@ -10,8 +10,28 @@ const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 
-
 //lps->longest suffix which is also a prefix
+
+void alternate_stuff(string pat) {
+	int len = 0;
+	vector<int>lps(pat.length(), 0);
+	int i = 1;
+	lps[0] = 0;
+	while (i < pat.length()) {
+		if (pat[i] == pat[len]) {
+			len++;
+			lps[i] = len;
+			i++;
+		} else {
+			if (len != 0) {
+				len = lps[len - 1];
+			} else if (len == 0) {
+				lps[i] = 0;
+				i++;
+			}
+		}
+	}
+}
 
 //check test cases
 void solve() {

@@ -42,6 +42,8 @@ void printAtLevelK(node *root, int k) {
 	printAtLevelK(root->right, k - 1);
 	return;
 }
+
+
 int printAtDistanceK(node *root, node *target, int k) {
 	//base case
 	if (root == nullptr) {
@@ -76,6 +78,8 @@ int printAtDistanceK(node *root, node *target, int k) {
 	//node was not present in left and right subtree
 	return -1;
 }
+
+
 //check test cases
 void solve() {
 	//code here

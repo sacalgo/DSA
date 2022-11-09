@@ -13,10 +13,8 @@ const int N = 1e5;
 
 //no. of bst's can we make from n nodes
 //if binary trees then please mutiply it with n! to catalan numbgers
-
-
 int ncr(int n, int r) {
-	double res = 1;
+	double res = 1.0;
 	for (int i = 1; i <= r; i++) {
 		res = res * (n - r + i) / i;
 	}

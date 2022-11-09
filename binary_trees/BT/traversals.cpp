@@ -31,7 +31,14 @@ node *buildTree() {
 	return root;
 }
 
-void preOrder(node *root) {
+void recPre(node *root) {
+	if (!root) return;
+	cout << root->data << ' ';
+	recPre(root->left):
+		recPre(root->right);
+		return;
+	}
+	void preOrder(node *root) {
 	if (root == nullptr) return;
 	vector<int>ans;
 	stack<node*>st;
@@ -49,6 +56,15 @@ void preOrder(node *root) {
 	// 	cout << i << " ";
 	// }
 	cout << endl;
+}
+
+
+void recIn(node *root) {
+	if (!root) return;
+	recIn(root->left);
+	cout << root->data << " ";
+	recIn(root->right);
+	return;
 }
 void inOrder(node *root) {
 	if (root == nullptr) return;
@@ -72,6 +88,8 @@ void inOrder(node *root) {
 	// 	cout << i << " ";
 	// }
 	cout << endl;
+
+	/*
 	st.push(root);
 	node *prev = nullptr;
 	while (!st.empty()) {
@@ -104,9 +122,20 @@ void inOrder(node *root) {
 	}
 	cout << endl;
 
+	*/
 }
 
+
+void recPost(node *root) {
+	if (!root) return;
+	recPost(root->left);
+	recPost(root->right);
+	cout << root->data < " ";
+	return;
+}
 void postOrder(node *root) {
+
+	//using two stacks
 	stack<node*>st1, st2;
 	if (root == nullptr) return;
 	st1.push(root);
@@ -122,6 +151,35 @@ void postOrder(node *root) {
 		st2.pop();
 	}
 	cout << endl;
+
+	//using one stack
+	stack<node*>st;
+	vector<int>post;
+	while (cur != null or !st.isempty()) {
+		if (cur != null) {
+			st.push(cur);
+			cur = cur->left;
+		} else {
+			node *temp = st.top()->right;
+			if (temp == nullptr) {
+				temp = st.top();
+				st.pop();
+				post.push_back(temp);
+				while (!st.empty()  and temp == st.top()->right) {
+					temp = st.top();
+					st.pop();
+					pos.push(temp->val);
+				}
+
+			} else {
+				cur = temp;
+			}
+		}
+	}
+
+
+
+	/*
 	node *prev = nullptr;
 	stack<node *>st;
 	st.push(root);
@@ -156,7 +214,10 @@ void postOrder(node *root) {
 		cout << i << ' ';
 	}
 	cout << endl;
+	*/
 }
+
+
 //check test cases
 void solve() {
 	//code here

@@ -37,7 +37,6 @@ public:
         minHeap = type;
     }
     void push(int d) {
-
         v.push_back(d);
         int  idx = v.size() - 1;
         int parent = idx / 2;
