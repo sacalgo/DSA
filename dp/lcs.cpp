@@ -29,20 +29,21 @@ int rec(string a, string b, int i, int j) {
 }
 void print_LCS(vector<vector<int>>&dp, string a, string b) {
 	string ans = "";
-	int n = a.size(), m = b.size();
-	int i = 1, j = 1;
-	while (i <= n and j <= m) {
+	int i = n, j = m;
+	while (i > 0 and j > 0) {
 		if (a[i - 1] == b[j - 1]) {
 			ans += a[i - 1];
-			i++, j++;
+			i--, j--;
 		} else {
-			if (i + 1 <= n and j + 1 <= m and dp[i + 1][j] > dp[i][j + 1]) {
-				i++;
+			if (dp[i - 1][j] > dp[i][j - 1]) {
+				ans += a[i - 1];
+				i--;
 			} else {
-				j++;
+				ans += b[j - 1]; j--;
 			}
 		}
 	}
+	reverse(ans.begin(), ans.end());
 	cout << ans << endl;
 }
 //check test cases
