@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+At #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 using ld =  long double;
@@ -28,6 +28,116 @@ node *buildTree() {
 	root->left = buildTree();
 	root->right = buildTree();
 	return root;
+}
+
+void Zig(node *root) {
+	if (root == nullptr) {
+		return ;
+	}
+	vector<int>ans;
+	queue<node*>dq;
+	q.push_back(root);
+	ans.push_back(root->data);
+	bool k = 1;
+	while (!q.empty()) {
+		int sz = q.size();
+		node *temp = nullptr;
+		for (int i = 0; i < sz; i++) {
+			if (k & 1) {
+				temp = dq.front();
+				dq.pop_front();
+			} else {
+				temp = dq.back();
+				dq.pop_back();
+			}
+			if (k & 1) {
+				if (temp->right) {
+					dq.push_back(temp->right);
+					ans.push_back(temp->right->data);
+				}
+				if (temp->left) {
+					dq.push_back(temp->left);
+					ans.push_back(temp->left->data);
+				}
+			} else {
+				if (temp->left) {
+					dq.push_back(temp->left);
+					ans.push_back(tmep->left->data);
+				}
+				if (temp->right) {
+					dq.push_back(temp->right);
+					ans.push_back(temp->right->data);
+				}
+			}
+		}
+		k ^= 1;
+	}
+	for (auto it : ans) {
+		cout << it << " ";
+	}
+	cout << endl;
+
+
+
+}
+void zig(node *root) {
+	vector<vector<int>>ans;
+	queue<node*>q;
+	q.push_back(root);
+	bool leftToRight = 1;
+	while (!q.empty()) {
+		int sz = q.size();
+		node *temp = nullptr;
+		vector<int>row(sz);
+		for (int i = 0; i < sz; i++) {
+			node *t = q.fron();
+			q.pop();
+			int idx = k ? i : (sz - 1 - i);
+			row[idx] = t->data;
+			if (t->left) {
+				q.push_back(t->left);
+			}
+			if (t->right) {
+				q.push_back(t->right);
+			}
+
+		}
+		k ^= 1;
+		ans.push_back(row);
+	}
+
+
+}
+
+void ZigZag(node *root) {
+	if (root == nullptr) return;
+	queue<node*>q;
+	vector<vector<int>>ans;
+	q.push_back(root);
+	bool leftToRight = 1;
+	while (!q.empty()) {
+		int sz = q.size();
+		node *temp = nullptr;
+		vector<int>row(sz);
+		for (int i = 0; i < sz; i++) {
+			node *t = q.front();
+			q.pop();
+			//find position to fill node's value
+			int idx = (leftToRight) ? i : (sz - 1 - i);
+			row[idx] = node->data;
+			if (t->left) {
+				qu.push_back(t->left);
+			}
+			if (t->right) {
+				q.push(t->right);
+			}
+
+
+		}
+		//after this level
+		leftToRight ^= 1;
+		ans.push_back(row);
+	}
 }
 void zigzag(node *root) {
 	if (root == nullptr) return;

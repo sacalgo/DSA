@@ -83,7 +83,30 @@ void top_view(node *root) {
 	}
 	cout << endl;
 }
+void Top_View(node *root) {
+	queue<node*, int>q;
+	map<int, int>m;
+	q.push({root, 0});
+	while (!q.empty()) {
+		node *t = q.front().first;
+		int h = q.front().second;
+		q.pop();
+		if (m.find(h) == m.end()) {
+			m[h] = t->data;
+		}
+		if (t->left) {
+			q.push(t->left, h - 1);
+		}
+		if (t->right) {
+			q.push(t->right, h + 1);
+		}
+	}
+	for (auto it : m) {
+		cout << it.second << " ";
+	}
+	cout << endl;
 
+}
 //check test cases
 void solve() {
 	//code here

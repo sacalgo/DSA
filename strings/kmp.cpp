@@ -10,7 +10,7 @@ const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 
-//lps->longest suffix which is also a prefix
+//lps->proper prefix which is also a proper suffix
 
 void alternate_stuff(string pat) {
 	int len = 0;
@@ -30,6 +30,18 @@ void alternate_stuff(string pat) {
 				i++;
 			}
 		}
+	}
+}
+void fun(string str) {
+	int n = str.length();
+	int lps[n + 1];
+	lps[0] = -1;
+	int i = 0, j = -1;
+	while (i < n) {
+		while (j != -1 and s[i] != s[j]) {
+			j = lps[j];
+		}
+		i++, j++, lps[i] = j;
 	}
 }
 

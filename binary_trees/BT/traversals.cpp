@@ -31,14 +31,7 @@ node *buildTree() {
 	return root;
 }
 
-void recPre(node *root) {
-	if (!root) return;
-	cout << root->data << ' ';
-	recPre(root->left):
-		recPre(root->right);
-		return;
-	}
-	void preOrder(node *root) {
+void preOrder(node *root) {
 	if (root == nullptr) return;
 	vector<int>ans;
 	stack<node*>st;
