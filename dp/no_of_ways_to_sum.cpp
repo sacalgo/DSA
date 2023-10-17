@@ -31,7 +31,7 @@ int recWays(vector<int>&a, int sum, int i) {
 	if (idx == 0) {
 		if (sum == 0 and a[0] == sum) {
 			return 2;
-		} else if (sum == 0 or sum == arr[0]) {
+		} else if (sum == 0 or sum == a[0]) {
 			return 1;
 		}
 		return 1;
@@ -76,7 +76,7 @@ void solve() {
 	vector<vector<int>>dp(n + 1, vector<int>(sum + 1, 0));
 	dp[0][0] = 1;
 	for (int i = 1; i <= n; i++) {
-		//we must be run the inner loop from 0 indices
+		//we must run the inner loop from 0 indices
 		for (int j = 0; j <= sum; j++) {
 			if (j - a[i] >= 0) {
 				dp[i][j] = dp[i - 1][j - a[i]] + dp[i - 1][j];

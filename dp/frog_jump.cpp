@@ -9,7 +9,7 @@ using ld =  long double;
 const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
-
+const int  N = 1e5 + 5;
 /*
 problem statement:
  10 20 30 10
@@ -19,9 +19,21 @@ problem statement:
 
 */
 
-vector<int>memo;
+vector<int>memo(N, -1);
 int rec(vector<int>&jumps, int i, int n) {
-	if (n == 0) return 0;
+
+	if (i == n) {
+		return 0;
+	}
+	if (memo[i] != -1) {
+		return memo[i];
+	}
+	int ans2 = 0;
+	int ans1 = abs(jumps[i] - jumps[i + 1]) + rec(jumps, i + 1, n);
+	if (i < n - 2)
+		ans2 = abs(jumps[i] - jumps[i + 2]) + rec(jumps, i + 2, n);
+
+	return memo[i] = min(ans1, ans2);
 
 
 }
@@ -34,9 +46,7 @@ void solve() {
 		cin >> jumps[i];
 	}
 	memo.resize(n + 1, -1);
-	cout << rec(jums, i, n) << endl;
-	vector<int>dp(n + 1, INT_MAX);
-
+	cout << rec(jumps, 0, n) << endl;
 
 }
 int main() {
