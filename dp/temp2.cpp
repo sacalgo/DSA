@@ -10,12 +10,13 @@ const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 
+
 //check test cases
 void solve() {
 	//code here
 
-}
 
+}
 int main() {
 //fast i/o
 	ios_base::sync_with_stdio(0);

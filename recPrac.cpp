@@ -46,9 +46,7 @@ bool isSorted(int *a, int n) {
 	return false;
 }
 
-void first_occ(int r) {
 
-}
 void solve() {
 	int n; cin >> n;
 	int a[n];

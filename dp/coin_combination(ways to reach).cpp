@@ -28,21 +28,23 @@ vector<vector<int>>memo;
 */
 //considering we have zero elements in the array
 int recWays(vector<int>&a, int sum, int i) {
-	if (idx == 0) {
-		if (sum == 0 and a[0] == sum) {
+	if (i == 0 or sum <= 0) {
+		if (sum == 0 and a[1] == 0) {
 			return 2;
-		} else if (sum == 0 or sum == a[0]) {
+		}
+		if (sum == 0) {
 			return 1;
 		}
-		return 1;
+		return 0;
 	}
 	if (memo[i][sum] != -1) {
 		return memo[i][sum];
 	}
-	int f = rec(a, sum - a[i], i - 1);
-	int s = rec(a, sum, i - 1);
+	int f = recWays(a, sum - a[i], i);
+	int s = recWays(a, sum, i - 1);
 	return memo[i][sum] = f + s;
 }
+//infinite supply
 int rec(vector<int>&a, int sum, int i, int n) {
 	if (sum == 0) {
 		return 1;
@@ -53,7 +55,7 @@ int rec(vector<int>&a, int sum, int i, int n) {
 	if (memo[i][sum] != -1) {
 		return memo[i][sum];
 	}
-	int first = rec(a, sum - a[i], i, n );
+	int first = rec(a, sum - a[i], i , n );
 	int second = rec(a, sum, i + 1, n);
 	memo[i][sum] = first + second;
 	return first + second;
@@ -71,7 +73,7 @@ void solve() {
 	for (int i = 0; i <= n; i++) {
 		memo[i][0] = 1;
 	}
-	cout << rec(a, sum, 1, n) << endl;
+	cout << recWays(a, sum, n) << endl;
 	//subsets sum with only one time take one element
 	vector<vector<int>>dp(n + 1, vector<int>(sum + 1, 0));
 	dp[0][0] = 1;
@@ -87,7 +89,7 @@ void solve() {
 	}
 	cout << dp[n][sum] << endl;
 
-	//is we have infinite supply
+	//if we have infinite supply
 	for (int i = 1; i <= n; i++) {
 		for (int j = 0; j <= sum; j++) {
 			if (j - a[i] >= 0) {

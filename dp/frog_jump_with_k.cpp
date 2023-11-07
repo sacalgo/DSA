@@ -14,7 +14,7 @@ const int N = 1e5 + 5;
 vector<int>memo;
 
 int rec(vector<int>&a, int i, int n, int k) {
-	if (i == n) {
+	if (i >= n - 1) {
 		return 0;
 	}
 	if (memo[i] != -1) return memo[i];
@@ -31,12 +31,21 @@ int rec(vector<int>&a, int i, int n, int k) {
 //check test cases
 void solve() {
 	//code here
-	int n, k; cin >> n >> k;
-	vector<int>a(n);
-	for (int i = 0; i < n; i++) {
-		cin >> a[i];
+	// int n, k; cin >> n >> k;
+	// vector<int>a(n);
+	// memo.clear();
+	// memo.resize(n, -1);
+	// for (int i = 0; i < n; i++) {
+	// 	cin >> a[i];
+	// }
+	// cout << rec(a, 0, n, k) << endl;
+	while (1) {
+
 	}
-	cout << rec(a, 0, n, k) << endl;
+
+	cout << "Sachin" << endl;
+
+
 }
 
 int main() {
@@ -52,9 +61,7 @@ int main() {
 	freopen("error.txt", "w", stderr);
 #endif
 	int t = 1;
-	cin >> t;
-	while (t--)
-		solve();
+	solve();
 
 	return 0;
 }

@@ -11,22 +11,22 @@ const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 
 vector<int>memo;
-int rec(int n, vector<int>&a, int sum) {
-	if (sum == 0) {
-		return 1;
-	}
+
+int rec(vector<int>&a, int n, int sum) {
 	if (sum < 0) {
 		return 0;
+	}
+	if (sum == 0) {
+		return 1;
 	}
 	if (memo[sum] != -1) {
 		return memo[sum];
 	}
-	int mx = 0;
+	int ans = 0;
 	for (int i = 0; i < n; i++) {
-		mx += rec(n, a, sum - a[i]);
+		ans += rec(a, n, sum - a[i]);
 	}
-	memo[sum] = mx;
-	return mx;
+	return memo[sum] = ans;
 }
 
 //check test cases
@@ -37,21 +37,22 @@ void solve() {
 	for (int i = 0; i < n; i++) {
 		cin >> a[i];
 	}
-	int sum; cin >> sum;
-	memo.resize(sum + 1, -1);
-	cout << rec(n, a, sum) << endl;
-	vector<int>dp(sum + 1);
+	int k; cin >> k;
+	memo.resize(k + 1, -1);
+	cout << rec(a, n, k) << endl;
+
+	vector<int>dp(k + 1, 0);
 	dp[0] = 1;
-	for (int i = 0; i <= sum; i++) {
+	for (int i = 1; i <= k; i++) {
 		for (int j = 0; j < n; j++) {
-			if (dp[i] and i + a[j] <= sum) {
-				dp[i + a[j]] += dp[i];
+			if (i - a[j] >= 0 and dp[i - a[j]]) {
+				dp[i] += dp[i - a[j]];
 			}
 		}
 	}
-	cout << dp[sum] << endl;
-
+	cout << dp[k] << endl;
 }
+
 int main() {
 //fast i/o
 	ios_base::sync_with_stdio(0);

@@ -22,7 +22,7 @@ problem statement:
 vector<int>memo(N, -1);
 int rec(vector<int>&jumps, int i, int n) {
 
-	if (i == n) {
+	if (i >= n - 1) {
 		return 0;
 	}
 	if (memo[i] != -1) {
@@ -47,6 +47,7 @@ void solve() {
 	}
 	memo.resize(n + 1, -1);
 	cout << rec(jumps, 0, n) << endl;
+	vector<int>dp(n)
 
 }
 int main() {
