@@ -12,7 +12,7 @@ const int mod = 1e9 + 7;//998244353
 const int N = 1e5 + 5;
 vector<pair<int, int>>g[N];
 int n;
-/* vector<vector<int>>g;
+vector<vector<int>>g;
 void bell_ford(int src) {
 	vector<int>dist(n + 1, INT_MAX);
 	//relax all edges v-1 times
@@ -41,7 +41,7 @@ void bell_ford(int src) {
 	}
 }
 
-*/
+/*
 //time complexity: O(V*E)
 void bellman_ford(int src) {
 	vector<int>dist(n + 1, inf);
@@ -80,6 +80,7 @@ void bellman_ford(int src) {
 	}
 	cout << endl;
 }
+*/
 
 
 //check test cases

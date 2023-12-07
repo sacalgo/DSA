@@ -11,6 +11,13 @@ const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 
 
+/*
+10
+1 5 7 10 9 6 7 9 8 9 2 3
+output: 5
+
+
+*/
 
 //LCS way to solve is basically sort the array and take LCS of sorted and unsorted array
 vector<vector<int>>memo;
@@ -43,6 +50,39 @@ int LIS(vector<int>a) {
 		}
 	}
 	return ans.size();
+}
+
+void printLIS(vector<int>a) {
+	int n = a.size();
+	vector<int>ans;
+	vector<int>insertedAt((int)a.size() + 1);
+	int idx = 0;
+	for (auto i : a) {
+		if (ans.empty() or i > ans.back()) {
+			ans.push_back(i);
+			insertedAt[idx] = ans.size();
+		} else {
+			auto it = lower_bound(all(ans), i);
+			*it = i;
+			insertedAt[idx] = it - ans.begin() + 1;
+		}
+		idx++;
+	}
+
+	int curlen = ans.size();
+	vector<int>lis;
+	for (int i = n; i >= 0; i--) {
+		if (insertedAt[i] == curlen) {
+			lis.push_back(a[i]);
+			curlen--;
+		}
+	}
+	reverse(all(lis));
+	for (auto it : lis) {
+		cout << it << " ";
+	}
+	cout << endl;
+
 }
 void print_LIS(vector<int>a) {
 	vector<int>ans;
@@ -82,9 +122,6 @@ void print_LIS(vector<int>a) {
 		cout << i << ' ';
 	}
 	cout << endl;
-
-
-
 }
 //check test cases
 void solve() {
