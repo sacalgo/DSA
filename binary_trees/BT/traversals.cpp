@@ -148,7 +148,7 @@ void postOrder(node *root) {
 	//using one stack
 	stack<node*>st;
 	vector<int>post;
-	while (cur != null or !st.isempty()) {
+	while (cur != nullptr or !st.empty()) {
 		if (cur != null) {
 			st.push(cur);
 			cur = cur->left;

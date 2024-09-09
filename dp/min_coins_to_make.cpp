@@ -19,7 +19,7 @@ int rec(int x, vector<int>&arr) {
 	}
 	int ans = 1e9;
 	for (int i = 0; i < arr.size(); i++) {
-		ans = min(ans, 1 + rec(x - arr[i], arr, memo));
+		ans = min(ans, 1 + rec(x - arr[i], arr));
 	}
 	return memo[x] = ans;
 }
@@ -32,7 +32,7 @@ void solve() {
 		cin >> num[i];
 	}
 	memo.resize(x, -1);
-	int ans = rec(x, arr);
+	int ans = rec(x, num);
 	if (ans == 1e9) {
 		cout << -1 << endl;
 	} else {
@@ -42,7 +42,7 @@ void solve() {
 	dp[0] = 1;
 	for (int i = 1; i <= x; i++) {
 		for (int j = 0; j < n; j++) {
-			if (i - num[j]) {
+			if (i - num[j] >= 0) {
 				dp[i] = min(dp[i], 1 + dp[i - num[j]]);
 
 			}

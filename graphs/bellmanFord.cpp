@@ -10,7 +10,6 @@ const ll INF = 1e18 + 10;
 const int inf = 1e9 + 10;
 const int mod = 1e9 + 7;//998244353
 const int N = 1e5 + 5;
-vector<pair<int, int>>g[N];
 int n;
 vector<vector<int>>g;
 void bell_ford(int src) {

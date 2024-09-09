@@ -114,7 +114,7 @@ void ZigZag(node *root) {
 	queue<node*>q;
 	vector<vector<int>>ans;
 	q.push_back(root);
-	bool leftToRight = 1;
+	bool k = 1;
 	while (!q.empty()) {
 		int sz = q.size();
 		node *temp = nullptr;
@@ -123,19 +123,17 @@ void ZigZag(node *root) {
 			node *t = q.front();
 			q.pop();
 			//find position to fill node's value
-			int idx = (leftToRight) ? i : (sz - 1 - i);
-			row[idx] = node->data;
+			int idx = (k) ? i : (sz - 1 - i);
+			row[idx] = t->data;
 			if (t->left) {
 				qu.push_back(t->left);
 			}
 			if (t->right) {
 				q.push(t->right);
 			}
-
-
 		}
 		//after this level
-		leftToRight ^= 1;
+		k ^= 1;
 		ans.push_back(row);
 	}
 }

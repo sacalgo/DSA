@@ -84,7 +84,7 @@ void solve() {
 		dfs(i, ans, 0);
 		fill(all(vis), 0);
 		fill(all(dist), INT_MAX);
-	}bfs(1, n);
+	}
 	if (ans <= n) cout << "shortest cycle " << ans << endl;
 	else cout << "cycle is not present" << endl;
 
