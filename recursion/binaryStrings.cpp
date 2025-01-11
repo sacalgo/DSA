@@ -4,30 +4,30 @@
 #include<string>
 using namespace std;
 
-int noConsecutiveOnes(int n){
+int noConsecutiveOnes(int n) {
 
-    if(n<0){
+    if (n < 0) {
         return 0;
     }
-    if(n==2){
+    if (n == 2) {
         return 3;
     }
-    if(n==1){
+    if (n == 1) {
         return 2;
     }
-    if(n==0){
+    if (n == 0) {
         return 1;
     }
-      
-    int fn=noConsecutiveOnes(n-1)+noConsecutiveOnes(n-2);
+
+    int fn = noConsecutiveOnes(n - 1) + noConsecutiveOnes(n - 2);
     return fn;
 }
 
 
-int main(){
+int main() {
 
     int n;
-    cin>>n;
-    cout<<noConsecutiveOnes(n)<<endl;
+    cin >> n;
+    cout << noConsecutiveOnes(n) << endl;
     return 0;
 }
